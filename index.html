@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Cet.CT-Bank is an open digital infrastructure for postmortem computed tomography data, 3D anatomical models, segmentation benchmarks, and computational resources derived from stranded cetaceans."
+    >
+
+    <title>Cet.CT-Bank | Open Cetacean PMCT Infrastructure</title>
+
+    <style>
+        :root {
+            --blue: #023047;
+            --light: #f4f7f9;
+            --white: #ffffff;
+            --accent: #219ebc;
+            --accent-dark: #147d94;
+            --text: #222222;
+            --muted: #53636d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--blue);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+            font-size: clamp(2.4rem, 7vw, 4rem);
+            line-height: 1.1;
+        }
+
+        header p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 15px 20px;
+            background: var(--white);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a {
+            color: var(--blue);
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: var(--accent-dark);
+        }
+
+        nav a:focus-visible,
+        .button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        section {
+            margin-bottom: 70px;
+            scroll-margin-top: 85px;
+        }
+
+        section > h2 {
+            margin-bottom: 18px;
+            color: var(--blue);
+            font-size: 2rem;
+        }
+
+        .intro {
+            max-width: 900px;
+            font-size: 1.08rem;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .stat {
+            padding: 22px;
+            background: var(--white);
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat .value {
+            margin: 0;
+            color: var(--blue);
+            font-size: 2rem;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .stat p:last-child {
+            margin-bottom: 0;
+            color: var(--muted);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+            color: var(--blue);
+        }
+
+        .card p {
+            flex-grow: 1;
+        }
+
+        .button {
+            align-self: flex-start;
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 16px;
+            border-radius: 5px;
+            background: var(--accent);
+            color: var(--white);
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .button:hover {
+            background: var(--accent-dark);
+        }
+
+        .button-disabled {
+            align-self: flex-start;
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 16px;
+            border-radius: 5px;
+            background: #d7dfe3;
+            color: #39474f;
+            font-weight: bold;
+        }
+
+        address {
+            font-style: normal;
+        }
+
+        footer {
+            padding: 25px 20px;
+            background: var(--blue);
+            color: var(--white);
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 60px 20px;
+            }
+
+            nav {
+                gap: 12px 20px;
+            }
+
+            main {
+                padding-top: 35px;
+            }
+
+            section {
+                margin-bottom: 50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Cet.CT-Bank</h1>
+
+        <p>
+            Open digital infrastructure for postmortem computed tomography
+            of stranded cetaceans.
+        </p>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#collection">Collection</a>
+        <a href="#resources">Resources</a>
+        <a href="#vision">Vision</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <main>
+
+        <section id="about">
+            <h2>About</h2>
+
+            <p class="intro">
+                Cet.CT-Bank is an open scientific infrastructure providing
+                FAIR postmortem computed tomography datasets, 3D anatomical
+                models, segmentation benchmarks, and computational resources
+                derived from stranded cetaceans.
+            </p>
+        </section>
+
+        <section id="collection">
+            <h2>Current collection</h2>
+
+            <div class="stat-grid">
+
+                <article class="stat">
+                    <p class="value">8</p>
+                    <p>PMCT datasets</p>
+                </article>
+
+                <article class="stat">
+                    <p class="value">8</p>
+                    <p>3D skull models</p>
+                </article>
+
+                <article class="stat">
+                    <p class="value">In progress</p>
+                    <p>Anatomical segmentations</p>
+                </article>
+
+                <article class="stat">
+                    <p class="value">1</p>
+                    <p>Segmentation software project</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="resources">
+            <h2>Infrastructure components</h2>
+
+            <div class="card-grid">
+
+                <article class="card">
+                    <h3>Cet.CT-Bank</h3>
+
+                    <p>
+                        Core resource connecting PMCT datasets, specimen
+                        metadata, derived anatomical models, segmentations,
+                        publications, and computational tools.
+                    </p>
+
+                    <a
+                        class="button"
+                        href="https://github.com/Suarez-SantanaCM/CET.CT-Bank"
+                        aria-label="Open the Cet.CT-Bank GitHub repository"
+                    >
+                        View repository
+                    </a>
+                </article>
+
+                <article class="card">
+                    <h3>Cet.CT-Skulls</h3>
+
+                    <p>
+                        Collection of three-dimensional skull models generated
+                        from the PMCT datasets included in Cet.CT-Bank.
+                    </p>
+
+                    <a
+                        class="button"
+                        href="https://github.com/Suarez-SantanaCM/Cet.CT-Skulls"
+                        aria-label="Open the Cet.CT-Skulls GitHub repository"
+                    >
+                        Explore skull models
+                    </a>
+                </article>
+
+                <article class="card">
+                    <h3>Cet.CT-Seg</h3>
+
+                    <p>
+                        Expert-validated anatomical segmentations for
+                        reproducible image analysis, benchmarking, and
+                        artificial intelligence development.
+                    </p>
+
+                    <span class="button-disabled" aria-label="Cet.CT-Seg is in development">
+                        In development
+                    </span>
+                </article>
+
+                <article class="card">
+                    <h3>CetBlubberSeg</h3>
+
+                    <p>
+                        Open-source workflow for the automated segmentation
+                        and quantitative analysis of cetacean tissues in PMCT.
+                    </p>
+
+                    <span class="button-disabled" aria-label="CetBlubberSeg is in development">
+                        In development
+                    </span>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="vision">
+            <h2>Vision</h2>
+
+            <p class="intro">
+                Each specimen functions as a digital anatomical reference
+                connecting source PMCT data with 3D anatomical models, tissue
+                segmentations, morphometric measurements, publications, and
+                future computational tools within a unified open-science
+                ecosystem.
+            </p>
+        </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+
+            <address>
+                <strong>Cristian M. Suárez Santana</strong><br>
+                Universidad de Las Palmas de Gran Canaria
+            </address>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            Cet.CT-Bank · Open digital infrastructure for cetacean anatomy
+            and postmortem imaging
+        </p>
+    </footer>
+
+</body>
+
+</html>
