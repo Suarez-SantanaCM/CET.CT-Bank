@@ -104,12 +104,48 @@
             font-size: 2rem;
         }
 
-        .intro {
-            max-width: 900px;
-            font-size: 1.08rem;
-        }
+       .intro {
+    max-width: 900px;
+    font-size: 1.08rem;
+}
 
-        .stat-grid {
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.resource-card {
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.resource-card h3 {
+    margin: 0 0 10px;
+    color: var(--blue);
+}
+
+.resource-card p {
+    flex-grow: 1;
+}
+
+.resource-card .doi {
+    color: var(--muted);
+    font-size: 0.95rem;
+    word-break: break-word;
+}
+
+.resource-card .citation {
+    margin-bottom: 15px;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.stat-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 20px;
@@ -235,21 +271,89 @@
         <h1>Cet.CT-Bank</h1>
 
         <p>
-            Open digital infrastructure for postmortem computed tomography
-            of stranded cetaceans.
+           Open digital infrastructure for postmortem computed tomography (PMCT)
+of stranded cetaceans, providing open imaging datasets, 3D anatomical
+models, segmentation benchmarks, and computational resources.
         </p>
     </header>
 
-    <nav aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#collection">Collection</a>
-        <a href="#resources">Resources</a>
-        <a href="#vision">Vision</a>
-        <a href="#contact">Contact</a>
-    </nav>
+  <nav aria-label="Main navigation">
+    <a href="#scientific-resources">Resources</a>
+    <a href="#about">About</a>
+    <a href="#collection">Collection</a>
+    <a href="#resources">Infrastructure</a>
+    <a href="#vision">Vision</a>
+    <a href="#citation">Citation</a>
+    <a href="#contact">Contact</a>
+</nav>
 
     <main>
 
+        <section id="scientific-resources">
+
+ <h2>Scientific Resources</h2>
+
+ <p class="intro">
+ Cet.CT-Bank is supported by a peer-reviewed publication and
+ an openly accessible dataset archive. These resources constitute
+ the primary scientific reference for the infrastructure.
+ </p>
+
+ <div class="resource-grid">
+
+  <article class="resource-card">
+
+   <h3>Scientific Data Publication</h3>
+
+   <p>
+   Cet.CT-Bank: an open postmortem CT repository of stranded cetaceans
+   </p>
+
+   <p class="citation">
+   Scientific Data (2026)
+   </p>
+
+  <a
+    class="button"
+    href="https://www.nature.com/articles/s41597-026-07896-8"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Read the Cet.CT-Bank article in Scientific Data"
+>
+    Read article
+</a>
+
+  </article>
+
+  <article class="resource-card">
+
+   <h3>Zenodo Repository</h3>
+
+   <p>
+   Official repository providing access to PMCT datasets and
+   associated specimen metadata.
+   </p>
+
+   <p class="doi">
+   DOI: 10.5281/zenodo.19709352
+   </p>
+
+  <a
+    class="button"
+    href="https://doi.org/10.5281/zenodo.19709352"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Access the Cet.CT-Bank dataset in Zenodo"
+>
+    Access dataset
+</a>
+
+  </article>
+
+ </div>
+
+</section>
+        
         <section id="about">
             <h2>About</h2>
 
@@ -303,13 +407,14 @@
                         publications, and computational tools.
                     </p>
 
-                    <a
-                        class="button"
-                        href="https://github.com/Suarez-SantanaCM/CET.CT-Bank"
-                        aria-label="Open the Cet.CT-Bank GitHub repository"
-                    >
-                        View repository
-                    </a>
+                <a
+ class="button"
+ href="https://doi.org/10.5281/zenodo.19709352"
+ target="_blank"
+ rel="noopener noreferrer"
+>
+ Access dataset
+</a>
                 </article>
 
                 <article class="card">
@@ -320,13 +425,15 @@
                         from the PMCT datasets included in Cet.CT-Bank.
                     </p>
 
-                    <a
-                        class="button"
-                        href="https://github.com/Suarez-SantanaCM/Cet.CT-Skulls"
-                        aria-label="Open the Cet.CT-Skulls GitHub repository"
-                    >
-                        Explore skull models
-                    </a>
+                <a
+    class="button"
+    href="https://github.com/Suarez-SantanaCM/Cet.CT-Skulls"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Open the Cet.CT-Skulls GitHub repository"
+>
+    Explore skull models
+</a>
                 </article>
 
                 <article class="card">
@@ -371,6 +478,60 @@
             </p>
         </section>
 
+<section id="citation">
+
+    <h2>How to Cite</h2>
+
+    <p class="intro">
+        If you use Cet.CT-Bank in your research, please cite both the
+        peer-reviewed Scientific Data publication and the associated
+        Zenodo dataset.
+    </p>
+
+    <div class="resource-grid">
+
+        <article class="resource-card">
+            <h3>Scientific Data article</h3>
+
+            <p>
+                <cite>
+                    Cet.CT-Bank: an open postmortem CT repository of
+                    stranded cetaceans
+                </cite>
+            </p>
+
+            <a
+                class="button"
+                href="https://www.nature.com/articles/s41597-026-07896-8"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                View publication
+            </a>
+        </article>
+
+        <article class="resource-card">
+            <h3>Zenodo dataset</h3>
+
+            <p class="doi">
+                DOI: 10.5281/zenodo.19709352
+            </p>
+
+            <a
+                class="button"
+                href="https://doi.org/10.5281/zenodo.19709352"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                View dataset
+            </a>
+        </article>
+
+    </div>
+
+</section>
+
+        
         <section id="contact">
             <h2>Contact</h2>
 
