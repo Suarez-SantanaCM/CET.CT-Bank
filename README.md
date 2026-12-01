@@ -5,6 +5,26 @@ Cet.CT-Bank is an open digital infrastructure for postmortem computed tomography
 The project provides FAIR, reusable, and interoperable imaging resources for comparative anatomy, veterinary pathology, marine mammal research, digital morphology, education, and artificial intelligence.
 Vision
 
+## Citation and Access
+
+### Scientific publication
+
+Suárez Santana CM, et al. (2026).
+
+Cet.CT-Bank: an open postmortem CT repository of stranded cetaceans.
+
+Scientific Data.
+
+https://www.nature.com/articles/s41597-026-07896-8
+
+### Dataset
+
+Zenodo Repository
+
+DOI: 10.5281/zenodo.19709352
+
+https://doi.org/10.5281/zenodo.19709352
+
 Cet.CT-Bank is being developed as a specimen-centered ecosystem integrating:
 
     PMCT datasets
