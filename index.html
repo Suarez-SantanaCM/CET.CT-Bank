@@ -262,6 +262,39 @@
                 margin-bottom: 50px;
             }
         }
+
+        .contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 720px;
+  padding: 25px;
+  background: var(--white);
+  border-left: 5px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.contact-card > strong {
+  color: var(--blue);
+  font-size: 1.1rem;
+}
+
+.contact-card a {
+  color: var(--accent-dark);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.contact-card a:hover {
+  text-decoration: underline;
+}
+
+.contact-card a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
     </style>
 </head>
 
@@ -533,14 +566,40 @@ models, segmentation benchmarks, and computational resources.
 </section>
 
         
-        <section id="contact">
-            <h2>Contact</h2>
+<section id="contact">
+  <h2>Contact</h2>
 
-            <address>
-                <strong>Cristian M. Suárez Santana</strong><br>
-                Universidad de Las Palmas de Gran Canaria
-            </address>
-        </section>
+  <address class="contact-card">
+    <strong>Instituto Universitario de Sanidad Animal y Seguridad Alimentaria</strong>
+
+    <span>Universidad de Las Palmas de Gran Canaria</span>
+
+    <span>
+      Campus Universitario de Cardones (Arucas)<br>
+      35413 Arucas, Las Palmas<br>
+      Canary Islands, Spain
+    </span>
+
+    <span>
+      <strong>Website:</strong>
+      <a
+        href="https://iusa.ulpgc.es/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        iusa.ulpgc.es
+      </a>
+    </span>
+
+    <span>
+      <strong>Email:</strong>
+      <a href="mailto:direccion_iusa@ulpgc.es">
+        direccion_iusa@ulpgc.es
+      </a>
+    </span>
+  </address>
+</section>
+        
 
     </main>
 
